@@ -1,0 +1,113 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2B1D39AF-6A14-9611-C157-BA7174B363A7}|NativeTrainer\\NativeTrainer.vbproj|c:\\users\\admin\\documents\\github\\fh2-nativetrainer\\nativetrainer\\nativetrainer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{2B1D39AF-6A14-9611-C157-BA7174B363A7}|NativeTrainer\\NativeTrainer.vbproj|solutionrelative:nativetrainer\\nativetrainer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B1D39AF-6A14-9611-C157-BA7174B363A7}|NativeTrainer\\NativeTrainer.vbproj|c:\\users\\admin\\documents\\github\\fh2-nativetrainer\\nativetrainer\\helper.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{2B1D39AF-6A14-9611-C157-BA7174B363A7}|NativeTrainer\\NativeTrainer.vbproj|solutionrelative:nativetrainer\\helper.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B1D39AF-6A14-9611-C157-BA7174B363A7}|NativeTrainer\\NativeTrainer.vbproj|c:\\users\\admin\\documents\\github\\fh2-nativetrainer\\nativetrainer\\enums.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{2B1D39AF-6A14-9611-C157-BA7174B363A7}|NativeTrainer\\NativeTrainer.vbproj|solutionrelative:nativetrainer\\enums.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B1D39AF-6A14-9611-C157-BA7174B363A7}|NativeTrainer\\NativeTrainer.vbproj|c:\\users\\admin\\documents\\github\\fh2-nativetrainer\\nativetrainer\\menu.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{2B1D39AF-6A14-9611-C157-BA7174B363A7}|NativeTrainer\\NativeTrainer.vbproj|solutionrelative:nativetrainer\\menu.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Helper.vb",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\NativeTrainer\\Helper.vb",
+              "RelativeDocumentMoniker": "NativeTrainer\\Helper.vb",
+              "ToolTip": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\NativeTrainer\\Helper.vb",
+              "RelativeToolTip": "NativeTrainer\\Helper.vb",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAkwDMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-12-14T06:53:19.719Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "NativeTrainer.vb",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\NativeTrainer\\NativeTrainer.vb",
+              "RelativeDocumentMoniker": "NativeTrainer\\NativeTrainer.vb",
+              "ToolTip": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\NativeTrainer\\NativeTrainer.vb",
+              "RelativeToolTip": "NativeTrainer\\NativeTrainer.vb",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwCYAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-12-14T05:36:20.62Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "FloatingWindowState": {
+        "Id": "a4daa190-aac5-495e-8edb-db15391a486a",
+        "Display": 0,
+        "X": -5,
+        "Y": 78,
+        "Width": 1549,
+        "Height": 958,
+        "WindowState": 0
+      },
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Menu.vb",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\NativeTrainer\\Menu.vb",
+              "RelativeDocumentMoniker": "NativeTrainer\\Menu.vb",
+              "ToolTip": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\NativeTrainer\\Menu.vb",
+              "RelativeToolTip": "NativeTrainer\\Menu.vb",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-12-14T05:44:08.415Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Enums.vb",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\NativeTrainer\\Enums.vb",
+              "RelativeDocumentMoniker": "NativeTrainer\\Enums.vb",
+              "ToolTip": "C:\\Users\\ADMIN\\Documents\\GitHub\\FH2-NativeTrainer\\NativeTrainer\\Enums.vb",
+              "RelativeToolTip": "NativeTrainer\\Enums.vb",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-12-14T05:49:05.43Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
