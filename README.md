@@ -13,16 +13,11 @@ member each.
 
 ## Install
 
-```sh
-sh install.sh                                  # to D:/Games/FH2/azimuth-windows
-sh install.sh "E:/Games/FH2/azimuth-windows"   # or your own
-```
+Download `NativeTrainer-<version>.zip` from the [Releases](../../releases) page and unzip it into the game folder
+(`azimuth-windows`). It puts the trainer in `fh2-mods-dotnet\NativeTrainer\`.
 
-This builds `NativeTrainer.dll` (Release) against the game's SDK and copies it into `fh2-mods-dotnet\NativeTrainer`.
-
-Or by hand: build the Release configuration (see [Building](#building)), then copy everything in
-`NativeTrainer\bin\Release\net10.0\` (`NativeTrainer.dll`, `.deps.json`, `.runtimeconfig.json` and `.pdb`) into
-`fh2-mods-dotnet\NativeTrainer\`.
+Or build it yourself (see [Building](#building)) and copy everything in `NativeTrainer\bin\Release\net10.0\`
+(`NativeTrainer.dll`, `.deps.json`, `.runtimeconfig.json` and `.pdb`) into `fh2-mods-dotnet\NativeTrainer\`.
 
 A running game reloads the DLL by itself. One exception: the game keeps the HUD canvas of the copy it started with, so
 after a change to the menu's layout (`CanvasXaml`), restart the game. Until then the reloaded copy draws with
@@ -99,8 +94,8 @@ Open `NativeTrainer.slnx` in Visual Studio, pick **Release** and build, or run:
 dotnet build NativeTrainer.slnx -c Release
 ```
 
-Either way the DLL lands in `NativeTrainer/bin/Release/net10.0/`. Building doesn't copy it into the game; `install.sh`
-does.
+Either way the DLL lands in `NativeTrainer/bin/Release/net10.0/`. Building doesn't copy it into the game; copy it as
+in [Install](#install).
 
 The project builds against the game's own `FH2ModPlatform.dll`, from `D:\Games\FH2\azimuth-windows` by default. For
 another install, add `-p:FH2Sdk=path\to\FH2ModPlatform.dll`.
