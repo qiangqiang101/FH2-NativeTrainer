@@ -33,6 +33,10 @@ Public Class NativeTrainer
 
     Private ReadOnly _iniPath As String = IO.Path.Combine(ModPlatform.ModsDir, "NativeTrainer.ini")
     Private _routes As Boolean
+    ' Forza Horizon 2 Presents Fast & Furious (Platform.NET in fh2ff-mods): it has one map and a career of its own, so the
+    ' SDK's travel between maps, places and routes are off there, and their entries aren't shown. Told by the mods
+    ' folder's name rather than ModPlatform.IsFastAndFurious, so the trainer still runs on an SDK older than that.
+    Private Shared ReadOnly _ff As Boolean = String.Equals(IO.Path.GetFileName(ModPlatform.ModsDir), "fh2ff-mods", StringComparison.OrdinalIgnoreCase)
 
     Public Overrides ReadOnly Property Info As ModInfo
         Get
@@ -49,7 +53,7 @@ Public Class NativeTrainer
         ' "Route to nearest" needs the navigation hook from the start, and FH2 ANNA turns its own routes off when another
         ' mod has it: so only when the ini asks (Teleport > Route to nearest: on, then restart).
         _routes = IO.File.Exists(_iniPath) AndAlso IO.File.ReadAllText(_iniPath).Contains("Routes=1")
-        If _routes Then World.PrepareRoutes()
+        If _routes AndAlso Not _ff Then World.PrepareRoutes()
         ' Room for World > Spawn a car: 4 fewer traffic cars loaded.
         World.ReserveCarSlots(4)
         DeclareUi(UiUses.Popups Or UiUses.Tips)
@@ -639,15 +643,18 @@ Public Class NativeTrainer
                                                Player.TeleportTo(w.Value)
                                                Say("teleported")
                                            End Sub))
-        m.Items.Add(Pair("Map", Function() World.Map.ToString()))
-        m.Items.Add(Act("Travel to Storm Island", Sub() Say($"TravelTo(StormIsland): {World.TravelTo(GameMap.StormIsland)}")))
-        m.Items.Add(Act("Travel to the mainland", Sub() Say($"TravelTo(Mainland): {World.TravelTo(GameMap.Mainland)}")))
+        If Not _ff Then   ' Fast & Furious has one map, and its own career
+            m.Items.Add(Pair("Map", Function() World.Map.ToString()))
+            m.Items.Add(Act("Travel to Storm Island", Sub() Say($"TravelTo(StormIsland): {World.TravelTo(GameMap.StormIsland)}")))
+            m.Items.Add(Act("Travel to the mainland", Sub() Say($"TravelTo(Mainland): {World.TravelTo(GameMap.Mainland)}")))
+        End If
         m.Items.Add(Act("Fast travel to the waypoint (loading screen)", Sub()
                                                                             Dim w = World.Waypoint
                                                                             If Not w.HasValue Then Say("set a waypoint on the map first") : Return
                                                                             Say($"FastTravel: {FastTravel(w.Value)}")
                                                                         End Sub))
         ' One menu per kind: every one of them on this map, nearest first; 5 fast-travels there (its loading screen).
+        If _ff Then Return m
         For Each d In [Enum].GetValues(Of Destination)()
             Dim dest = d
             m.Items.Add(SubMenu(KindName(dest), New Menu(KindName(dest)) With {.Build = Sub(pm) BuildPlaces(pm, dest)}))

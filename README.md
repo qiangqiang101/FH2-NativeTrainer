@@ -9,15 +9,23 @@ member each.
 
 - FH2 Mod Platform 2.9.1 or later (the HUD canvas). On an older platform it falls back to DebugOverlay, which works
   only in borderless or windowed mode.
-- FH2ModPlatform.NET 0.13.0 or later.
+- FH2ModPlatform.NET 0.14.0 or later.
 
 ## Install
 
 Download `NativeTrainer-<version>.zip` from the [Releases](../../releases) page and unzip it into the game folder
-(`azimuth-windows`). It puts the trainer in `fh2-mods-dotnet\NativeTrainer\`.
+(`azimuth-windows`). It puts the trainer in `fh2-mods-dotnet\NativeTrainer\`, and a copy for Fast & Furious in
+`fh2ff-mods-dotnet\NativeTrainer\`.
 
 Or build it yourself (see [Building](#building)) and copy everything in `NativeTrainer\bin\Release\net10.0\`
 (`NativeTrainer.dll`, `.deps.json`, `.runtimeconfig.json` and `.pdb`) into `fh2-mods-dotnet\NativeTrainer\`.
+
+### Forza Horizon 2 Presents Fast & Furious
+
+The trainer runs in the Fast & Furious standalone too, with FH2 Mod Platform 2.10.0 or later and a
+FH2ModPlatform.NET that supports it: the release zip has a copy in `fh2ff-mods-dotnet\NativeTrainer\` (or
+`sh install.sh <azimuth dir> ff` builds it and copies it there). Fast & Furious has one map and a
+career of its own, so travelling between maps, the places lists and "Route to nearest" aren't in its menus. Turning traffic off doesn't clear it there yet.
 
 A running game reloads the DLL by itself. One exception: the game keeps the HUD canvas of the copy it started with, so
 after a change to the menu's layout (`CanvasXaml`), restart the game. Until then the reloaded copy draws with
@@ -97,11 +105,14 @@ dotnet build NativeTrainer.slnx -c Release
 Either way the DLL lands in `NativeTrainer/bin/Release/net10.0/`. Building doesn't copy it into the game; copy it as
 in [Install](#install).
 
-The project builds against the game's own `FH2ModPlatform.dll`, from `D:\Games\FH2\azimuth-windows` by default. For
-another install, add `-p:FH2Sdk=path\to\FH2ModPlatform.dll`.
+The SDK comes from the `FH2ModPlatform` NuGet package. It isn't on nuget.org, so `nuget.config` points at the
+`nuget\` folder, which holds the `.nupkg` from the
+[FH2ModPlatform.NET release](https://github.com/qiangqiang101/FH2-ModPlatform.NET/releases). To move to a newer
+platform, put its `FH2ModPlatform.<version>.nupkg` in `nuget\` and change the version in `NativeTrainer.vbproj`.
 
-The project also marks the `NativeTrainer` class as the mod's entry (`[assembly: ModEntry]`, from `<FH2ModType>` in the
-`.vbproj`). Without it the platform skips the DLL.
+The package also marks the `NativeTrainer` class as the mod's entry (`[assembly: ModEntry]`, from `<FH2ModType>` in the
+`.vbproj`); without it the platform skips the DLL. Add `-p:FH2ModsDir=D:\Games\FH2\azimuth-windows\fh2-mods` and the
+build is copied into `fh2-mods-dotnet\NativeTrainer\` too.
 
 | File | What's in it |
 |---|---|

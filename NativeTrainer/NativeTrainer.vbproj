@@ -1,25 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Builds NativeTrainer.dll, a hosted Platform.NET mod. install.sh builds it and copies it to the game's
-       fh2-mods-dotnet\NativeTrainer folder. FH2ModPlatform.dll is the SDK the game has; override with
-       dotnet build -p:FH2Sdk=path\to\FH2ModPlatform.dll -->
+  <!-- Builds NativeTrainer.dll, a hosted Platform.NET mod, against the FH2ModPlatform package (nuget\, see nuget.config).
+       To have a build copied into the game's fh2-mods-dotnet\NativeTrainer\ as well:
+       dotnet build -c Release -p:FH2ModsDir=D:\Games\FH2\azimuth-windows\fh2-mods -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <OutputType>Library</OutputType>
     <OptionStrict>On</OptionStrict>
     <OptionInfer>On</OptionInfer>
     <RootNamespace></RootNamespace>
-    <!-- The Mod class the platform starts: it looks for [assembly: ModEntry(typeof(...))] -->
+    <!-- The Mod class the platform starts: the package writes [assembly: ModEntry(GetType(...))] from it -->
     <FH2ModType>NativeTrainer</FH2ModType>
-    <!-- The platform hosts the DLL like RepairCar and Teleport: with its .runtimeconfig.json and .deps.json -->
-    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
-    <FH2Sdk Condition="'$(FH2Sdk)' == ''">D:\Games\FH2\azimuth-windows\fh2-mods\dotnet\FH2ModPlatform.dll</FH2Sdk>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="FH2ModPlatform" HintPath="$(FH2Sdk)" Private="false" />
+    <PackageReference Include="FH2ModPlatform" Version="0.14.0" />
     <Import Include="System.Linq;System.Collections.Generic;System.IO;System.Text;System.Threading;System.Threading.Tasks;System.Numerics;FH2;FH2ModPlatform" />
-    <AssemblyAttribute Include="FH2ModPlatform.ModEntryAttribute">
-      <_Parameter1>GetType(Global.$(FH2ModType))</_Parameter1>
-      <_Parameter1_IsLiteral>true</_Parameter1_IsLiteral>
-    </AssemblyAttribute>
   </ItemGroup>
 </Project>
