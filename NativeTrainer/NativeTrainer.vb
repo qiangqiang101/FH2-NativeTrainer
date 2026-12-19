@@ -40,7 +40,7 @@ Public Class NativeTrainer
 
     Public Overrides ReadOnly Property Info As ModInfo
         Get
-            Return New ModInfo("NativeTrainer", "1.0.0") With {
+            Return New ModInfo("NativeTrainer", "1.1.0") With {
                 .Description = "A trainer menu: F4 opens it, the numpad moves round it (8 2 4 6, 5 selects, 0 goes back).",
                 .CheckUpdates = True,
                 .GithubRepo = "qiangqiang101/FH2-NativeTrainer",

@@ -9,6 +9,8 @@
     <RootNamespace></RootNamespace>
     <!-- The Mod class the platform starts: the package writes [assembly: ModEntry(GetType(...))] from it -->
     <FH2ModType>NativeTrainer</FH2ModType>
+    <!-- The DLL's version. The game shows ModInfo's (NativeTrainer.vb): keep the two the same. CI sets this from the release tag. -->
+    <Version>1.1.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="FH2ModPlatform" Version="0.14.0" />
