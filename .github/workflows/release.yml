@@ -1,24 +1,16 @@
 # Builds NativeTrainer.dll when a GitHub release is published and attaches it to that release as a zip that unpacks
-# straight into the game folder (azimuth-windows). Run it by hand (Actions > Release build > Run workflow) to only build
-# and keep the zip as a workflow artifact.
+# straight into the game folder (azimuth-windows): one copy for Forza Horizon 2 (fh2-mods-dotnet) and one for
+# Forza Horizon 2 Presents Fast & Furious (fh2ff-mods-dotnet). Run it by hand (Actions > Release build > Run workflow)
+# to only build and keep the zip as a workflow artifact.
 name: Release build
 
 on:
   release:
     types: [published]
   workflow_dispatch:
-    inputs:
-      platform_version:
-        description: FH2ModPlatform.NET release to build against
-        default: "0.13.1"
 
 permissions:
   contents: write   # to attach the zip to the release
-
-env:
-  # The SDK (FH2ModPlatform.dll) comes from this FH2ModPlatform.NET release; the game's own copy isn't on the runner.
-  PLATFORM_REPO: qiangqiang101/FH2-ModPlatform.NET
-  PLATFORM_VERSION: ${{ inputs.platform_version || '0.13.1' }}
 
 jobs:
   build:
@@ -30,15 +22,6 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Get the SDK (FH2ModPlatform.dll)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p sdk
-          gh release download "$PLATFORM_VERSION" -R "$PLATFORM_REPO" -p "*.zip" -O sdk/platform.zip
-          unzip -j sdk/platform.zip "fh2-mods/dotnet/FH2ModPlatform.dll" -d sdk
-          ls -l sdk/FH2ModPlatform.dll
-
       - name: Version
         id: version
         run: |
@@ -47,19 +30,20 @@ jobs:
           version="${tag#v}"
           echo "version=${version:-0.0.0-ci}" >> "$GITHUB_OUTPUT"
 
+      # The SDK comes from the FH2ModPlatform package in nuget\ (see nuget.config)
       - name: Build
-        run: >
-          dotnet build NativeTrainer.slnx -c Release
-          -p:FH2Sdk="$GITHUB_WORKSPACE/sdk/FH2ModPlatform.dll"
-          -p:Version=${{ steps.version.outputs.version }}
+        run: dotnet build NativeTrainer.slnx -c Release -p:Version=${{ steps.version.outputs.version }}
 
       - name: Package
         run: |
           out=NativeTrainer/bin/Release/net10.0
-          dest=package/fh2-mods-dotnet/NativeTrainer
-          mkdir -p "$dest"
-          cp "$out"/NativeTrainer.dll "$out"/NativeTrainer.pdb "$out"/NativeTrainer.deps.json \
-             "$out"/NativeTrainer.runtimeconfig.json "$dest/"
+          # The same DLL for both games; FH2ModPlatform.dll isn't shipped (the game has its own)
+          for mods in fh2-mods-dotnet fh2ff-mods-dotnet; do
+            dest="package/$mods/NativeTrainer"
+            mkdir -p "$dest"
+            cp "$out"/NativeTrainer.dll "$out"/NativeTrainer.pdb "$out"/NativeTrainer.deps.json \
+               "$out"/NativeTrainer.runtimeconfig.json "$dest/"
+          done
           cp README.md LICENSE package/
           (cd package && zip -r "../NativeTrainer-${{ steps.version.outputs.version }}.zip" .)
 
